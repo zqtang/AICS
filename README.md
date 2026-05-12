@@ -1,20 +1,24 @@
-# 智能客服系统 (AICS)
+# 🤖 智能客服系统 (AICS)
 
-全异步工业级智能客服系统后端，基于 FastAPI + LangChain + LangGraph 构建。
+✨ 全异步工业级智能客服系统后端，基于 FastAPI + LangChain + LangGraph 构建
 
-## 技术栈
+---
 
-| 组件 | 技术 |
-|------|------|
-| Web 框架 | FastAPI (异步) |
-| AI Agent | LangChain + LangGraph |
-| 数据库 | MySQL (SQLAlchemy async) |
-| 缓存 | Redis (异步连接池) |
-| 向量存储 | Milvus |
-| 前端 | React + Ant Design |
-| 部署 | Docker + Docker Compose |
+## 📚 技术栈
 
-## 项目结构
+| 组件       | 技术                       |
+| -------- | ------------------------ |
+| Web 框架   | FastAPI (异步)             |
+| AI Agent | LangChain + LangGraph    |
+| 数据库      | MySQL (SQLAlchemy async) |
+| 缓存       | Redis (异步连接池)            |
+| 向量存储     | Milvus                   |
+| 前端       | React + Ant Design       |
+| 部署       | Docker + Docker Compose  |
+
+---
+
+## 📂 项目结构
 
 ```
 AICS/
@@ -41,11 +45,13 @@ AICS/
 └── init.sql              # 数据库初始化
 ```
 
-## 快速启动
+---
 
-### 开发环境
+## 🚀 快速启动
 
-```bash
+### 🔧 开发环境
+
+```
 # 1. 安装后端依赖
 pip install -r requirements.txt
 
@@ -63,9 +69,9 @@ npm install
 npm run dev
 ```
 
-### Docker 部署（生产环境）
+### 🐳 Docker 部署（生产环境）
 
-```bash
+```
 # 1. 复制环境变量
 cp .env.example .env
 
@@ -81,39 +87,45 @@ docker-compose logs -f
 docker-compose down
 ```
 
-## 访问地址
+---
 
-| 服务 | 地址 |
-|------|------|
-| 后端 API | http://localhost:8000 |
-| API 文档 | http://localhost:8000/docs |
-| 前端界面 | http://localhost:3000 |
-| Milvus Console | http://localhost:9091 |
+## 🌐 访问地址
 
-## 核心功能
+| 服务             | 地址                                             |
+| -------------- | ---------------------------------------------- |
+| 后端 API         | [http://localhost:8000](http://localhost:8000) |
+| API 文档         | http://localhost:8000/docs                     |
+| 前端界面           | [http://localhost:3000](http://localhost:3000) |
+| Milvus Console | [http://localhost:9091](http://localhost:9091) |
 
-### 多 Agent 协作系统
+---
 
-- **Router**: 意图识别（报事报修/章程咨询/其他）
+## 🎯 核心功能
+
+### 🤝 多 Agent 协作系统
+
+- **Router**: 意图识别（报事报修 / 章程咨询 / 其他）
 - **ReAct Agent**: 简单任务，Thought-Action-Observation 循环
 - **Plan-and-Execute**: 复杂任务，先生成计划再执行
 
-### 智能模型路由
+### 🧠 智能模型路由
 
 - 简单任务 → 本地 LLM (Ollama)
 - 复杂任务 → 远程 LLM (DeepSeek/OpenAI)
 
-### 防护机制
+### 🛡️ 防护机制
 
 - **重试**: tenacity 指数退避重试
 - **熔断**: pybreaker 连续失败自动熔断
 - **缓存**: Redis 热点数据缓存
 
-## API 接口
+---
 
-### 聊天接口
+## 📮 API 接口
 
-```bash
+### 💬 聊天接口
+
+```
 # 流式聊天
 POST /api/v1/chat/stream
 {
@@ -131,9 +143,13 @@ POST /api/v1/chat
 }
 ```
 
-### 工具接口
+### 🛠️ 工具接口
 
-```bash
+bash
+
+运行
+
+```
 # 查询报修订单
 GET /api/v1/tools/repair-order/{order_id}
 
@@ -145,11 +161,13 @@ POST /api/v1/tools/policy
 }
 ```
 
-## 配置说明
+---
 
-### 环境变量
+## ⚙️ 配置说明
 
-```bash
+### 🔑 环境变量
+
+```
 # 数据库
 DB_HOST=localhost
 DB_PORT=3306
@@ -166,20 +184,24 @@ LLM_PROVIDER=deepseek  # deepseek / openai / ollama
 OPENAI_API_KEY=xxx
 ```
 
-## 开发指南
+---
 
-### 添加新的 Agent
+## 📝 开发指南
+
+### 🧩 添加新的 Agent
 
 1. 在 `app/agents/` 创建新的 Agent 类
 2. 在 `graph.py` 中注册节点
 3. 在 `model_router.py` 中添加路由规则
 
-### 添加新的工具
+### 🛠️ 添加新的工具
 
 1. 在 `app/tools/` 创建工具函数
 2. 使用 `@retry_with_exponential_backoff` 装饰器
 3. 在 `mcp_server.py` 中注册为 StructuredTool
 
-## License
+---
+
+## 📄 License
 
 MIT
