@@ -8,7 +8,7 @@ import json
 import time
 import uuid
 from contextvars import ContextVar
-from typing import Callable
+from typing import Any, Callable
 
 import structlog
 from fastapi import Request, Response
@@ -39,7 +39,7 @@ class LoggingMiddleware(BaseHTTPMiddleware):
     async def dispatch(
         self,
         request: Request,
-        call_next: Callable,
+        call_next: Callable[..., Any],
     ) -> Response:
         settings = get_settings()
         trace_header = settings.logging.trace_header
@@ -100,7 +100,7 @@ def setup_logging() -> None:
     settings = get_settings()
     log_settings = settings.logging
 
-    processors = [
+    processors: list[Any] = [
         structlog.contextvars.merge_contextvars,
         structlog.stdlib.add_log_level,
         structlog.stdlib.add_logger_name,

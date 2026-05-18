@@ -4,8 +4,9 @@ This module initializes the FastAPI application with all middleware,
 dependencies, and route configurations for the AI Customer Service backend.
 """
 
+import asyncio
 from contextlib import asynccontextmanager
-from typing import AsyncGenerator
+from typing import Any, AsyncGenerator
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -103,11 +104,11 @@ async def root() -> JSONResponse:
 
 
 @app.get("/health")
-async def health_check() -> JSONResponse:
+async def health_check() -> dict[str, Any]:
     """Health check endpoint.
 
     Returns:
-        JSONResponse: Health status
+        dict: Health status
     """
     health_status = {
         "status": "healthy",
@@ -124,7 +125,9 @@ async def health_check() -> JSONResponse:
 
     try:
         if redis_manager._client:
-            await redis_manager.client.ping()
+            result = redis_manager.client.ping()
+            if asyncio.iscoroutine(result):
+                await result
             health_status["redis"] = "connected"
     except Exception:
         health_status["redis"] = "disconnected"
@@ -135,21 +138,18 @@ async def health_check() -> JSONResponse:
     except Exception:
         health_status["milvus"] = "disconnected"
 
-    return JSONResponse(
-        status_code=200,
-        content=success_response(
-            data=health_status,
-            message="Health check completed",
-        ),
+    return success_response(
+        data=health_status,
+        message="Health check completed",
     )
 
 
 @app.get(f"{settings.app.api_prefix}/status")
-async def api_status() -> JSONResponse:
+async def api_status() -> dict[str, Any]:
     """API status endpoint.
 
     Returns:
-        JSONResponse: API status information
+        dict: API status information
     """
     return success_response(
         data={
